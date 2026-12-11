@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Adjacent positions give an empty intervening interval. An exchange of the same position or an out-of-range position fails the cover bounds.",
+      "clause": "strong-bruhat-cover",
+      "conclusion": "The accepted exchange goes upward by one cover and keeps the one-line permutation carrier. The label interval is used by the monomial predicate.",
+      "definitions": "The swap reads both replacement values from the original list. The strict value comparisons and intervening-position test are the strong Bruhat cover criteria.",
+      "dependencies": "List indexing and update implement the exchange. The default values are unreachable at the positions accessed under the cover bounds.",
+      "hypotheses": "The first position is strictly before the second, and the second lies inside the list. Thus both swapped positions and all tested intermediate positions are valid.",
+      "nonvacuity": "An ascending adjacent pair can be swapped by a cover, for example at the first two positions of the increasing permutation of size two.",
+      "quantifiers": "The cover predicate tests any proposed pair of positions and universally excludes every intermediate position whose value lies strictly between the swapped values.",
+      "scope_and_credit": "Shah uses position transpositions in the preliminaries. The label is indexed by those positions, independently of the entries being exchanged.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the endpoints coincide the chain of length zero has weight one. Its unique choice function produces the all-zero exponent vector.",
+      "clause": "chains-and-polynomial",
+      "conclusion": "Every choice of one label variable at each step gives exactly its product exponent vector, and every monomial in the product arises from such choices. The positive factorial factor leaves the support unchanged.",
+      "definitions": "The prefix fold produces each intermediate permutation and the final fold gives the upper endpoint. Counts of chosen variables give the chain weight exponents.",
+      "dependencies": "The definition uses finite index types, list folds and counts. The inversion rank increases by one along each cover, which gives the factorial in the manuscript.",
+      "hypotheses": "The polynomial is defined for comparable endpoints. The step indices are within the list, and every variable choice belongs to the corresponding half-open label interval of zero-based positions.",
+      "nonvacuity": "The ascending adjacent swap of the size-two identity yields a one-step chain. The source example on page two also exhibits chains with different label products.",
+      "quantifiers": "A chain is a finite sequence of steps. Each step is checked at its prefix permutation, and a variable is chosen once for every step.",
+      "scope_and_credit": "The paper calls these products chain weights and defines the Postnikov–Stanley polynomial as their normalized sum. The Lean encoding retains its support.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An exponent list of the wrong length contributes to neither side of the membership equivalence. The empty chain realizes the entire support on a diagonal interval.",
+      "clause": "single-chain-support",
+      "conclusion": "The negation in the target rules out a chain whose support equals the full union, exactly the failure of the single-chain Newton polytope property.",
+      "definitions": "On the polynomial side a monomial is witnessed by a chain whose weight contains it. The weights have positive coefficients on their supports, so the sum has this union as support.",
+      "dependencies": "Support membership is sufficient by positivity of the coefficients and of the normalization. No comparison of polynomial coefficients or convex hulls enters the target.",
+      "hypotheses": "The family of chains has fixed endpoints and consists of valid covers. Exponents contributed by any chain have one coordinate for every variable.",
+      "nonvacuity": "Shah’s example on page two has a dominant chain. The first row of Table Three gives a comparable pair with no dominant chain.",
+      "quantifiers": "The existence assertion ranges over all saturated chains between the endpoints. Equality of supports means equivalence of membership for every exponent list.",
+      "scope_and_credit": "The manuscript uses Shah’s support definition of the single-chain property and keeps the meaning of dominant chain from the source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An incomparable lower candidate fails the first conjunct. Identical endpoints have a dominant empty chain and cannot witness badness.",
+      "clause": "bad-upper-endpoint",
+      "conclusion": "An upper endpoint is bad exactly when there exists a comparable lower endpoint whose polynomial lacks the single-chain property.",
+      "definitions": "The bad-pair predicate is comparability together with failure of single-chain support equality. Its first conjunct supplies a saturated chain from the lower endpoint to the upper one.",
+      "dependencies": "Badness uses the previously defined chain and monomial predicates. No avoidance restriction is placed on the lower endpoint in this characterization.",
+      "hypotheses": "Both endpoints are permutations of the values from one through the size. Comparability is required in the upward direction from the lower witness.",
+      "nonvacuity": "The first row of Table Three supplies a concrete bad upper endpoint and a compatible lower witness, so the existential requirement has actual instances.",
+      "quantifiers": "At each size and each upper permutation the witness is some lower permutation on the same carrier. The final Lean equivalence imposes this lower permutation condition explicitly.",
+      "scope_and_credit": "This is the upper-endpoint definition in Shah’s preliminaries. The complementary lower-endpoint classification mentioned in the paper is a dual formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A pattern cannot embed in a shorter upper permutation. A pattern occurring in itself uses the identity position function and preserves all comparisons.",
+      "clause": "pattern-containment",
+      "conclusion": "Every pair of selected entries has the relative order of the corresponding pair in the pattern, exactly the source condition for containment.",
+      "definitions": "A strictly monotone function between the two finite position types represents the selected subsequence. Matching strict inequalities records its relative order.",
+      "dependencies": "The finite-index comparison depends only on relative value order. Changing from one-based source positions to zero-based Lean positions preserves it.",
+      "hypotheses": "The chosen positions lie within the upper permutation by their finite codomain. Both the pattern entries and the upper permutation entries are distinct.",
+      "nonvacuity": "Each entry of the eight-pattern list embeds into its own one-line permutation, confirming concrete instances of the predicate.",
+      "quantifiers": "Containment requires the existence of an increasing choice of positions and a comparison equivalence for every ordered pair of pattern indices.",
+      "scope_and_credit": "This is classical permutation pattern containment in Shah’s definition. The embedding may skip positions of the upper permutation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The patterns have lengths four, six, seven, seven and ten for the remaining four. No permutation of size below four can contain a listed pattern.",
+      "clause": "eight-listed-patterns",
+      "conclusion": "All eight tuples match the first column entry for entry, including both orders of ten and one and the distinct leading and final values in the last four rows.",
+      "definitions": "Each tuple is a one-line permutation. The paper’s letter A in the length-ten rows denotes the single value ten.",
+      "dependencies": "The pattern list consists of literal lists of natural numbers. Membership in the list is combined with the separately defined containment predicate.",
+      "hypotheses": "The list uses the first column of Table Three, recording upper permutations. The lower endpoints in the second column serve as witnesses to the examples.",
+      "nonvacuity": "The rows give concrete upper endpoints of bad pairs, with a lower witness in the neighboring column.",
+      "quantifiers": "The conclusion asks for existence of at least one list member contained in the upper permutation. The members are the eight fixed patterns.",
+      "scope_and_credit": "Table Three reports Shah’s finite results. His completeness question asks whether these same eight patterns suffice at every size.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size zero or one the only permutation has a dominant empty chain and cannot contain any listed pattern. Including the empty permutation therefore preserves the source claim.",
+      "clause": "universal-biconditional",
+      "conclusion": "Both directions are asserted. Every bad upper endpoint contains a listed pattern, and every upper endpoint containing such a pattern admits a bad lower witness.",
+      "definitions": "The list permutation condition encodes the symmetric group on values one through the size. The two sides use the bad-pair and containment predicates already reviewed.",
+      "dependencies": "The equivalence combines the finite list, cover-chain support interpretation and classical containment. The paper’s finite computations leave the all-size statement open.",
+      "hypotheses": "The only outer restriction is that the upper list represents a permutation of the prescribed size. The lower witness must represent a permutation of the same size and be comparable.",
+      "nonvacuity": "Table Three provides instances where both sides hold. The identity in size two supplies an instance where both sides fail, with a valid upper permutation.",
+      "quantifiers": "The statement ranges over every natural size and every upper permutation of that size, with an existential lower witness on the left and an existential listed pattern on the right.",
+      "scope_and_credit": "Kian C. Shah proposes this biconditional in Conjecture Three dot Three and explicitly repeats it in the first question of Open Problem Two.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ddd5eefcaa029e1a2cc81ef46e0957f7e3db8b1243025941e9cd40d80488f69f",
+  "repository": "lean4human/L4H-20261211-190642-4BF7-EightPatternsCharacterizeBadBruhatUpperEndpoints",
+  "reviewer_operation": "site-review-fuZD5XcrUfOy8gpde_99b8q8HC3ZNZssIMhyQk5vLWg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first question of Open Problem Two on printed page twelve explicitly references Conjecture Three dot Three. That conjecture on page six states the all-size characterization in both directions. Table Three on page seven supplies the eight upper patterns, and the preliminaries on pages two and three define every object used in the conjecture. The frozen manuscript and Lean statement cover the upper permutation, a same-size comparable lower witness, failure of single-chain support equality, and existence of a listed pattern. This accounts for the entire independent question.",
+  "source_digest": "d9641a684793a61dcf0ae69fa13557ab07b3ef26016feb5485b1419c0d6f883b",
+  "target_id": "proposition"
+}
