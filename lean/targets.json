@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-190642-4BF7-EightPatternsCharacterizeBadBruhatUpperEndpoints",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every size $n$ and every permutation $w\\in S_n$, is $w$ bad if and only if it contains at least one of the following eight patterns?\n\n$$\n\\begin{gathered}\n(4,2,3,1),\\quad (5,4,1,6,3,2),\\\\\n(5,2,7,6,1,4,3),\\quad (5,4,7,2,1,6,3),\\\\\n(5,4,8,2,1,10,9,3,7,6),\\quad (5,4,8,2,10,1,9,3,7,6),\\\\\n(6,4,8,2,1,10,9,3,7,5),\\quad (6,4,8,2,10,1,9,3,7,5).\n\\end{gathered}\n$$",
+          "title": "The eight-pattern conjecture for bad upper endpoints in Bruhat order",
+          "value": "The conjecture would determine exactly which upper permutations admit a comparable lower endpoint whose Postnikov–Stanley polynomial lacks the single-chain Newton polytope property."
+        },
+        "zh": {
+          "statement": "对任意规模 $n$ 和任意排列 $w\\in S_n$，$w$ 是坏排列是否等价于它包含下列八个模式中的至少一个？\n\n$$\n\\begin{gathered}\n(4,2,3,1),\\quad (5,4,1,6,3,2),\\\\\n(5,2,7,6,1,4,3),\\quad (5,4,7,2,1,6,3),\\\\\n(5,4,8,2,1,10,9,3,7,6),\\quad (5,4,8,2,10,1,9,3,7,6),\\\\\n(6,4,8,2,1,10,9,3,7,5),\\quad (6,4,8,2,10,1,9,3,7,5).\n\\end{gathered}\n$$",
+          "title": "强 Bruhat 序中坏上端排列的八模式猜想",
+          "value": "该猜想将给出上端排列的完整分类，确定哪些上端存在一个可比下端，使对应的 Postnikov–Stanley 多项式不具有单链牛顿多面体。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kian C. Shah"
+        ],
+        "locator": "Section Three, Conjecture Three dot Three on page six and Table Three on page seven. Section Five, first question of Open Problem Two on page twelve.",
+        "path": "README.md",
+        "prior_credit": "Kian C. Shah proposed the eight-pattern characterization and reported the finite computations. S. An, K. Tung, and Y. Zhang proposed the earlier single-pattern characterization, for which Shah gave a counterexample in Theorem Two dot One.",
+        "revision": "7b099d52f3260d86ae7467418c376da43f9d7c36",
+        "sha256": "d9641a684793a61dcf0ae69fa13557ab07b3ef26016feb5485b1419c0d6f883b"
+      },
+      "state": "preparing",
+      "target_digest": "a493c321fe70c4bf1564c97c71bcbedf0b2698ef7309f1ed9ba35215a0277046"
+    }
+  }
 }
