@@ -24,6 +24,30 @@
           "value": "该猜想将给出上端排列的完整分类，确定哪些上端存在一个可比下端，使对应的 Postnikov–Stanley 多项式不具有单链牛顿多面体。"
         }
       },
+      "review": {
+        "boundary_cases": "Diagonal intervals have a dominant empty chain. Incomparable pairs are excluded by the chain condition. A pattern longer than the upper permutation has no embedding. Both sides of the equivalence are false at size zero.",
+        "correspondence": {
+          "conclusion": "A comparable lower endpoint with no dominant saturated chain exists if and only if the upper permutation contains at least one of the eight listed patterns.",
+          "correspondence": "Zero-based positions implement the paper’s one-based convention. Coefficient positivity identifies polynomial support with the union of chain supports, and the positive factorial normalization preserves that support.",
+          "definitions": "The preliminaries define ascending strong Bruhat covers, saturated chains, the weighted polynomial, monomial support, bad upper endpoints, and classical pattern containment. The target expresses these through list permutations, valid swaps, monomial exponent counts, and order-preserving embeddings.",
+          "hypotheses": "The upper endpoint ranges over all permutations of each size. Its lower witness must have the same size and be below it in strong Bruhat order. Pattern positions are strictly increasing.",
+          "reviewer": "site-review-fuZD5XcrUfOy8gpde_99b8q8HC3ZNZssIMhyQk5vLWg",
+          "scope": "The target is Shah’s all-size upper-endpoint conjecture. The other questions in the conclusion concern upward inheritance, simultaneous endpoint avoidance, upper avoidance of two patterns, and slides between competing chains.",
+          "source_statement": "Section Three, Conjecture Three dot Three on printed page six states the characterization. Table Three on page seven lists the patterns, and the first question of Open Problem Two on page twelve explicitly asks for completeness."
+        },
+        "dependencies": "The target imports Mathlib and uses list permutations, finite index types, a strictly monotone position embedding, and monomial exponent counts. Identifying the support union uses the positivity in the paper’s normalization and weights.",
+        "domains": "The carrier comprises the one-line permutations of the values from one through the given natural size. Exponent vectors have one coordinate for each label variable and pattern embeddings use finite position types.",
+        "evidence": {
+          "audit_sha256": "c2aa536565d372a493d5b2e92b16c86d94cee26e4eb0835601d1d93891e50cfc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ddd5eefcaa029e1a2cc81ef46e0957f7e3db8b1243025941e9cd40d80488f69f"
+        },
+        "nonvacuity": "The first row of Table Three provides a bad upper endpoint with a valid lower witness. At sizes below four, the pattern side is false for every permutation, so the assertion still tests for absence of bad upper endpoints.",
+        "preparer": "site-publication-7b099d52f3260d86ae7467418c376da43f9d7c36",
+        "reviewer": "site-review-fuZD5XcrUfOy8gpde_99b8q8HC3ZNZssIMhyQk5vLWg",
+        "source_sha256": "d9641a684793a61dcf0ae69fa13557ab07b3ef26016feb5485b1419c0d6f883b",
+        "target_digest": "a493c321fe70c4bf1564c97c71bcbedf0b2698ef7309f1ed9ba35215a0277046"
+      },
       "source": {
         "authors": [
           "Kian C. Shah"
@@ -34,7 +58,7 @@
         "revision": "7b099d52f3260d86ae7467418c376da43f9d7c36",
         "sha256": "d9641a684793a61dcf0ae69fa13557ab07b3ef26016feb5485b1419c0d6f883b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a493c321fe70c4bf1564c97c71bcbedf0b2698ef7309f1ed9ba35215a0277046"
     }
   }

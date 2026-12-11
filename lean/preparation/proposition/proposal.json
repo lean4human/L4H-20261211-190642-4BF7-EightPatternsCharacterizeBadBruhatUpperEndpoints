@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Use the strong Bruhat order on $S_n$. A cover swaps entries at positions $a<b$ of a permutation $v$ when $v(a)<v(b)$ and there is no position $c$ with $a<c<b$ and $v(a)<v(c)<v(b)$. Its label is $x_a+\\cdots+x_{b-1}$.",
+      "id": "strong-bruhat-cover",
+      "lean_fragment": "  let swap (u : List Nat) (positions : Nat × Nat) : List Nat :=\n    (u.set positions.1 (u.getD positions.2 0)).set positions.2 (u.getD positions.1 0)\n  let cover (u : List Nat) (positions : Nat × Nat) : Prop :=\n    let a := positions.1\n    let b := positions.2\n    a < b ∧ b < u.length ∧ u.getD a 0 < u.getD b 0 ∧\n      ∀ c : Nat, a < c → c < b → ¬ (u.getD a 0 < u.getD c 0 ∧ u.getD c 0 < u.getD b 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The weight $m_C$ of a saturated chain $C$ is the product of its cover labels.\n\nFor comparable endpoints $u\\le w$, write $\\ell(v)$ for the inversion count of $v$. The Postnikov–Stanley polynomial is\n$$\nD_u^w=\\frac{1}{(\\ell(w)-\\ell(u))!}\\sum_C m_C,\n$$\nwhere the sum is over all saturated chains from $u$ to $w$.",
+      "id": "chains-and-polynomial",
+      "lean_fragment": "  let chain (u w : List Nat) (steps : List (Nat × Nat)) : Prop :=\n    steps.foldl swap u = w ∧\n      ∀ i : Fin steps.length,\n        cover ((steps.take i.val).foldl swap u) (steps.getD i.val (0, 0))\n  let hasMonomial (n : Nat) (steps : List (Nat × Nat)) (exponents : List Nat) : Prop :=\n    ∃ choices : Fin steps.length → Fin (n - 1),\n      (∀ i : Fin steps.length,\n        let positions := steps.getD i.val (0, 0)\n        positions.1 ≤ (choices i).val ∧ (choices i).val < positions.2) ∧\n      exponents = List.ofFn (fun variableIndex : Fin (n - 1) =>\n        ((List.ofFn choices).filter fun chosen => decide (chosen = variableIndex)).length)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It has a single-chain Newton polytope if some such chain $C$ has $\\operatorname{supp}(m_C)=\\operatorname{supp}(D_u^w)$, where support means the set of monomial exponent vectors.",
+      "id": "single-chain-support",
+      "lean_fragment": "      ¬ ∃ steps, chain u w steps ∧\n        ∀ exponents, hasMonomial n steps exponents ↔\n          ∃ other, chain u w other ∧ hasMonomial n other exponents",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The permutation $w$ is bad if there exists $u\\in S_n$ with $u\\le w$ for which this property fails.",
+      "id": "bad-upper-endpoint",
+      "lean_fragment": "  let badPair (n : Nat) (u w : List Nat) : Prop :=\n    (∃ steps, chain u w steps) ∧\n      ¬ ∃ steps, chain u w steps ∧\n        ∀ exponents, hasMonomial n steps exponents ↔\n          ∃ other, chain u w other ∧ hasMonomial n other exponents",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The permutation $w$ contains a pattern $\\pi\\in S_k$ if there exist positions $1\\le i_1<\\cdots<i_k\\le n$ such that $w(i_r)<w(i_s)$ if and only if $\\pi(r)<\\pi(s)$ for every $r,s\\in\\{1,\\dots,k\\}$.",
+      "id": "pattern-containment",
+      "lean_fragment": "  let containsPattern (w pat : List Nat) : Prop :=\n    ∃ positions : Fin pat.length → Fin w.length,\n      StrictMono positions ∧\n        ∀ i j : Fin pat.length,\n          w.getD (positions i).val 0 < w.getD (positions j).val 0 ↔\n            pat.getD i.val 0 < pat.getD j.val 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{gathered}\n(4,2,3,1),\\quad (5,4,1,6,3,2),\\\\\n(5,2,7,6,1,4,3),\\quad (5,4,7,2,1,6,3),\\\\\n(5,4,8,2,1,10,9,3,7,6),\\quad (5,4,8,2,10,1,9,3,7,6),\\\\\n(6,4,8,2,1,10,9,3,7,5),\\quad (6,4,8,2,10,1,9,3,7,5).\n\\end{gathered}\n$$",
+      "id": "eight-listed-patterns",
+      "lean_fragment": "  let patterns : List (List Nat) :=\n    [[4, 2, 3, 1],\n     [5, 4, 1, 6, 3, 2],\n     [5, 2, 7, 6, 1, 4, 3],\n     [5, 4, 7, 2, 1, 6, 3],\n     [5, 4, 8, 2, 1, 10, 9, 3, 7, 6],\n     [5, 4, 8, 2, 10, 1, 9, 3, 7, 6],\n     [6, 4, 8, 2, 1, 10, 9, 3, 7, 5],\n     [6, 4, 8, 2, 10, 1, 9, 3, 7, 5]]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every size $n$ and every permutation $w\\in S_n$, is $w$ bad if and only if it contains at least one of the following eight patterns?\n\n$$\n\\begin{gathered}\n(4,2,3,1),\\quad (5,4,1,6,3,2),\\\\\n(5,2,7,6,1,4,3),\\quad (5,4,7,2,1,6,3),\\\\\n(5,4,8,2,1,10,9,3,7,6),\\quad (5,4,8,2,10,1,9,3,7,6),\\\\\n(6,4,8,2,1,10,9,3,7,5),\\quad (6,4,8,2,10,1,9,3,7,5).\n\\end{gathered}\n$$",
+      "id": "universal-biconditional",
+      "lean_fragment": "  ∀ (n : Nat) (w : List Nat),\n    let values := (List.range n).map Nat.succ\n    w.Perm values →\n      ((∃ u : List Nat, u.Perm values ∧ badPair n u w) ↔\n        ∃ pat ∈ patterns, containsPattern w pat)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7b099d52f3260d86ae7467418c376da43f9d7c36",
+  "reading": {
+    "en": {
+      "contribution": "The target states both directions of the classification across all permutation sizes. It defines badness by the supports of saturated chain weights and uses the eight one-line patterns from the first column of Shah’s table.",
+      "credit": "Kian C. Shah posed the eight-pattern conjecture and reported the finite computations. S. An, K. Tung, and Y. Zhang proposed the earlier single-pattern characterization. Shah exhibited a counterexample to that earlier characterization.",
+      "motivation": "The conjecture would classify the upper permutations for which some comparable lower permutation gives a Postnikov–Stanley polynomial with no saturated chain that realizes all its monomials.",
+      "statement": "For every size $n$ and every permutation $w\\in S_n$, is $w$ bad if and only if it contains at least one of the following eight patterns?\n\n$$\n\\begin{gathered}\n(4,2,3,1),\\quad (5,4,1,6,3,2),\\\\\n(5,2,7,6,1,4,3),\\quad (5,4,7,2,1,6,3),\\\\\n(5,4,8,2,1,10,9,3,7,6),\\quad (5,4,8,2,10,1,9,3,7,6),\\\\\n(6,4,8,2,1,10,9,3,7,5),\\quad (6,4,8,2,10,1,9,3,7,5).\n\\end{gathered}\n$$",
+      "title": "The eight-pattern conjecture for bad upper endpoints in Bruhat order"
+    },
+    "zh": {
+      "contribution": "形式化目标陈述适用于任意排列规模的双向分类。坏性由饱和链权重的支撑集定义，八个模式取自 Shah 所列表格的第一列。",
+      "credit": "Kian C. Shah 提出了八模式猜想并报告了有限规模的计算。S. An、K. Tung 和 Y. Zhang 提出了早期的单模式分类，Shah 给出了该分类的反例。",
+      "motivation": "这个猜想要刻画哪些上端排列存在可比的下端，使相应的 Postnikov–Stanley 多项式的全部单项式无法由一条饱和链给出。",
+      "statement": "对任意规模 $n$ 和任意排列 $w\\in S_n$，$w$ 是坏排列是否等价于它包含下列八个模式中的至少一个？\n\n$$\n\\begin{gathered}\n(4,2,3,1),\\quad (5,4,1,6,3,2),\\\\\n(5,2,7,6,1,4,3),\\quad (5,4,7,2,1,6,3),\\\\\n(5,4,8,2,1,10,9,3,7,6),\\quad (5,4,8,2,10,1,9,3,7,6),\\\\\n(6,4,8,2,1,10,9,3,7,5),\\quad (6,4,8,2,10,1,9,3,7,5).\n\\end{gathered}\n$$",
+      "title": "强 Bruhat 序中坏上端排列的八模式猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-190642-4BF7-EightPatternsCharacterizeBadBruhatUpperEndpoints",
+  "review_scope": {
+    "boundary_cases": "Diagonal intervals have a dominant empty chain. Incomparable pairs are excluded by the chain condition. A pattern longer than the upper permutation has no embedding. Both sides of the equivalence are false at size zero.",
+    "correspondence": {
+      "conclusion": "A comparable lower endpoint with no dominant saturated chain exists if and only if the upper permutation contains at least one of the eight listed patterns.",
+      "correspondence": "Zero-based positions implement the paper’s one-based convention. Coefficient positivity identifies polynomial support with the union of chain supports, and the positive factorial normalization preserves that support.",
+      "definitions": "The preliminaries define ascending strong Bruhat covers, saturated chains, the weighted polynomial, monomial support, bad upper endpoints, and classical pattern containment. The target expresses these through list permutations, valid swaps, monomial exponent counts, and order-preserving embeddings.",
+      "hypotheses": "The upper endpoint ranges over all permutations of each size. Its lower witness must have the same size and be below it in strong Bruhat order. Pattern positions are strictly increasing.",
+      "reviewer": "site-review-fuZD5XcrUfOy8gpde_99b8q8HC3ZNZssIMhyQk5vLWg",
+      "scope": "The target is Shah’s all-size upper-endpoint conjecture. The other questions in the conclusion concern upward inheritance, simultaneous endpoint avoidance, upper avoidance of two patterns, and slides between competing chains.",
+      "source_statement": "Section Three, Conjecture Three dot Three on printed page six states the characterization. Table Three on page seven lists the patterns, and the first question of Open Problem Two on page twelve explicitly asks for completeness."
+    },
+    "dependencies": "The target imports Mathlib and uses list permutations, finite index types, a strictly monotone position embedding, and monomial exponent counts. Identifying the support union uses the positivity in the paper’s normalization and weights.",
+    "domains": "The carrier comprises the one-line permutations of the values from one through the given natural size. Exponent vectors have one coordinate for each label variable and pattern embeddings use finite position types.",
+    "nonvacuity": "The first row of Table Three provides a bad upper endpoint with a valid lower witness. At sizes below four, the pattern side is false for every permutation, so the assertion still tests for absence of bad upper endpoints.",
+    "preparer": "site-publication-7b099d52f3260d86ae7467418c376da43f9d7c36",
+    "reviewer": "site-review-fuZD5XcrUfOy8gpde_99b8q8HC3ZNZssIMhyQk5vLWg",
+    "source_sha256": "d9641a684793a61dcf0ae69fa13557ab07b3ef26016feb5485b1419c0d6f883b",
+    "target_digest": "a493c321fe70c4bf1564c97c71bcbedf0b2698ef7309f1ed9ba35215a0277046"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kian C. Shah"
+    ],
+    "locator": "Section Three, Conjecture Three dot Three on page six and Table Three on page seven. Section Five, first question of Open Problem Two on page twelve.",
+    "path": "README.md",
+    "prior_credit": "Kian C. Shah proposed the eight-pattern characterization and reported the finite computations. S. An, K. Tung, and Y. Zhang proposed the earlier single-pattern characterization, for which Shah gave a counterexample in Theorem Two dot One.",
+    "revision": "7b099d52f3260d86ae7467418c376da43f9d7c36",
+    "sha256": "d9641a684793a61dcf0ae69fa13557ab07b3ef26016feb5485b1419c0d6f883b"
+  },
+  "source_digest": "d9641a684793a61dcf0ae69fa13557ab07b3ef26016feb5485b1419c0d6f883b",
+  "sources": {
+    "README.md": {
+      "sha256": "d9641a684793a61dcf0ae69fa13557ab07b3ef26016feb5485b1419c0d6f883b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let swap (u : List Nat) (positions : Nat × Nat) : List Nat :=\n    (u.set positions.1 (u.getD positions.2 0)).set positions.2 (u.getD positions.1 0)\n  let cover (u : List Nat) (positions : Nat × Nat) : Prop :=\n    let a := positions.1\n    let b := positions.2\n    a < b ∧ b < u.length ∧ u.getD a 0 < u.getD b 0 ∧\n      ∀ c : Nat, a < c → c < b → ¬ (u.getD a 0 < u.getD c 0 ∧ u.getD c 0 < u.getD b 0)\n  let chain (u w : List Nat) (steps : List (Nat × Nat)) : Prop :=\n    steps.foldl swap u = w ∧\n      ∀ i : Fin steps.length,\n        cover ((steps.take i.val).foldl swap u) (steps.getD i.val (0, 0))\n  let hasMonomial (n : Nat) (steps : List (Nat × Nat)) (exponents : List Nat) : Prop :=\n    ∃ choices : Fin steps.length → Fin (n - 1),\n      (∀ i : Fin steps.length,\n        let positions := steps.getD i.val (0, 0)\n        positions.1 ≤ (choices i).val ∧ (choices i).val < positions.2) ∧\n      exponents = List.ofFn (fun variableIndex : Fin (n - 1) =>\n        ((List.ofFn choices).filter fun chosen => decide (chosen = variableIndex)).length)\n  let badPair (n : Nat) (u w : List Nat) : Prop :=\n    (∃ steps, chain u w steps) ∧\n      ¬ ∃ steps, chain u w steps ∧\n        ∀ exponents, hasMonomial n steps exponents ↔\n          ∃ other, chain u w other ∧ hasMonomial n other exponents\n  let containsPattern (w pat : List Nat) : Prop :=\n    ∃ positions : Fin pat.length → Fin w.length,\n      StrictMono positions ∧\n        ∀ i j : Fin pat.length,\n          w.getD (positions i).val 0 < w.getD (positions j).val 0 ↔\n            pat.getD i.val 0 < pat.getD j.val 0\n  let patterns : List (List Nat) :=\n    [[4, 2, 3, 1],\n     [5, 4, 1, 6, 3, 2],\n     [5, 2, 7, 6, 1, 4, 3],\n     [5, 4, 7, 2, 1, 6, 3],\n     [5, 4, 8, 2, 1, 10, 9, 3, 7, 6],\n     [5, 4, 8, 2, 10, 1, 9, 3, 7, 6],\n     [6, 4, 8, 2, 1, 10, 9, 3, 7, 5],\n     [6, 4, 8, 2, 10, 1, 9, 3, 7, 5]]\n  ∀ (n : Nat) (w : List Nat),\n    let values := (List.range n).map Nat.succ\n    w.Perm values →\n      ((∃ u : List Nat, u.Perm values ∧ badPair n u w) ↔\n        ∃ pat ∈ patterns, containsPattern w pat)\n",
+    "state": "preparing",
+    "target_digest": "a493c321fe70c4bf1564c97c71bcbedf0b2698ef7309f1ed9ba35215a0277046"
+  },
+  "target_id": "proposition"
+}
